@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeltyHub — Wujudkan Body Goals Kamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#FF6B35;--orange-light:#FFF0EB;--orange-dark:#E0521B;
+  --cream:#FAF7F2;--cream-dark:#F0EBE1;
+  --teal:#2EC4B6;--teal-light:#E8FAF9;
+  --dark:#1C1917;--dark2:#292524;
+  --gray-100:#F8F6F3;--gray-200:#E8E4DE;--gray-400:#A8A29E;--gray-600:#78716C;--gray-800:#44403C;
+  --white:#FFFFFF;
+  --r-sm:8px;--r-md:14px;--r-lg:22px;--r-xl:36px;
+  --sh-sm:0 2px 8px rgba(0,0,0,.06);--sh-md:0 6px 24px rgba(0,0,0,.10);--sh-lg:0 16px 48px rgba(0,0,0,.13);
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--white);color:var(--dark);scroll-behavior:smooth}
+.page{display:none;min-height:100vh;flex-direction:column}
+.page.active{display:flex}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(250,247,242,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--gray-200);
+  padding:0 2.5rem;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:800;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;gap:2px;letter-spacing:-0.5px}
+.nav-logo .h1{color:var(--dark)}.nav-logo .h2{color:var(--orange)}
+.nav-links{display:flex;gap:0.25rem;align-items:center}
+.nav-links button{background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:500;color:var(--gray-600);padding:.5rem 1.1rem;border-radius:999px;transition:all .2s}
+.nav-links button:hover,.nav-links button.active{color:var(--orange);background:var(--orange-light)}
+.nav-cta{background:var(--orange)!important;color:var(--white)!important;border-radius:999px!important;font-weight:600!important}
+.nav-cta:hover{background:var(--orange-dark)!important;transform:translateY(-1px)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;padding:.85rem 2rem;border-radius:999px;border:none;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-primary{background:var(--orange);color:var(--white)}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.35)}
+.btn-outline{background:transparent;color:var(--orange);border:1.5px solid var(--orange)}
+.btn-outline:hover{background:var(--orange-light)}
+.btn-dark{background:var(--dark);color:var(--white)}
+.btn-dark:hover{background:var(--dark2);transform:translateY(-1px)}
+.btn-full{width:100%}
+.btn-lg{padding:1.1rem 2.5rem;font-size:1.05rem}
+
+/* ── FORM ── */
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:.75rem;font-weight:700;color:var(--gray-600);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.form-control{width:100%;padding:.8rem 1.1rem;border:1.5px solid var(--gray-200);border-radius:var(--r-md);font-family:'Inter',sans-serif;font-size:.95rem;color:var(--dark);background:var(--white);transition:border-color .2s;outline:none}
+.form-control:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,53,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.radio-group{display:flex;gap:.6rem;flex-wrap:wrap}
+.radio-option{flex:1;min-width:80px;border:1.5px solid var(--gray-200);border-radius:var(--r-md);padding:.65rem .75rem;cursor:pointer;text-align:center;font-size:.875rem;font-weight:500;color:var(--gray-600);transition:all .2s;user-select:none;background:var(--white)}
+.radio-option.selected{border-color:var(--orange);background:var(--orange-light);color:var(--orange);font-weight:600}
+.radio-option:hover:not(.selected){border-color:var(--gray-400)}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.8px;padding:5px 14px;border-radius:999px;text-transform:uppercase}
+.badge-orange{background:var(--orange-light);color:var(--orange)}
+.badge-teal{background:var(--teal-light);color:var(--teal)}
+.badge-dark{background:var(--dark);color:var(--white)}
+
+/* ── LAYOUT ── */
+.section{padding:5.5rem 2.5rem}
+.section-sm{padding:3rem 2.5rem}
+.container{max-width:1160px;margin:0 auto}
+.container-sm{max-width:760px;margin:0 auto}
+.container-xs{max-width:520px;margin:0 auto}
+
+/* ═══════════════ HOME PAGE ═══════════════ */
+/* HERO */
+.hero{
+  background:var(--cream);
+  min-height:calc(100vh - 68px);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:4rem 2.5rem;
+}
+.hero-blob1{position:absolute;top:-120px;right:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.10) 0%,transparent 70%)}
+.hero-blob2{position:absolute;bottom:-100px;left:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(46,196,182,.08) 0%,transparent 70%)}
+.hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;width:100%}
+.hero-eyebrow{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--orange);border-radius:2px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.5vw,4rem);font-weight:800;line-height:1.12;letter-spacing:-1.5px;color:var(--dark);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--orange)}
+.hero-desc{font-size:1.05rem;line-height:1.8;color:var(--gray-600);margin-bottom:2.5rem;max-width:480px;font-weight:400}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* Mascot Area */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.mascot-wrap{position:relative;width:380px;height:420px}
+
+/* SVG Mascot */
+.mascot-svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);animation:mascotFloat 3.5s ease-in-out infinite}
+@keyframes mascotFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-18px)}}
+
+/* Floating cards around mascot */
+.fc{position:absolute;background:var(--white);border-radius:var(--r-lg);padding:.9rem 1.1rem;box-shadow:var(--sh-lg);border:1px solid var(--gray-200);animation:fcFloat 4s ease-in-out infinite}
+.fc1{top:20px;left:-20px;width:160px;animation-delay:0s}
+.fc2{top:60px;right:-30px;width:150px;animation-delay:1.2s}
+.fc3{bottom:60px;left:-10px;width:155px;animation-delay:2.1s}
+@keyframes fcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-label{font-size:.65rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.fc-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--dark)}
+.fc-sub{font-size:.72rem;color:var(--gray-400);margin-top:2px}
+.fc-bar{height:5px;background:var(--gray-200);border-radius:999px;margin-top:8px;overflow:hidden}
+.fc-bar-fill{height:100%;border-radius:999px;background:var(--orange);width:60%}
+.fc-meal-list{margin-top:6px}
+.fc-meal-item{font-size:.7rem;color:var(--gray-600);display:flex;align-items:center;gap:5px;padding:1.5px 0}
+.fc-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0}
+
+/* HOW IT WORKS */
+.how-section{background:var(--white);padding:6rem 2.5rem}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;max-width:1160px;margin:3rem auto 0;text-align:center}
+.how-item{}
+.how-icon-wrap{width:80px;height:80px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:2rem;transition:transform .3s}
+.how-item:hover .how-icon-wrap{transform:scale(1.1) rotate(-5deg)}
+.how-num{font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:var(--orange);margin-bottom:.5rem;letter-spacing:1px}
+.how-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--dark);margin-bottom:.6rem}
+.how-desc{font-size:.875rem;line-height:1.7;color:var(--gray-600)}
+.how-connector{display:flex;align-items:center;justify-content:center;padding-top:40px;color:var(--gray-200);font-size:1.5rem}
+
+/* FEATURES */
+.features-section{background:var(--cream);padding:6rem 2.5rem}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1160px;margin:3rem auto 0}
+.feat-card{background:var(--white);border-radius:var(--r-xl);padding:2.25rem 2rem;cursor:pointer;transition:all .3s;border:1px solid transparent;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,53,.03) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.feat-card:hover{box-shadow:var(--sh-lg);border-color:rgba(255,107,53,.15);transform:translateY(-6px)}
+.feat-card:hover::before{opacity:1}
+.feat-emoji{font-size:2.5rem;margin-bottom:1.25rem;display:block}
+.feat-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--dark);margin-bottom:.6rem}
+.feat-desc{font-size:.875rem;line-height:1.7;color:var(--gray-600);margin-bottom:1.25rem}
+.feat-cta{font-size:.8rem;font-weight:700;color:var(--orange);display:inline-flex;align-items:center;gap:5px;letter-spacing:.3px}
+.feat-cta::after{content:'→';transition:transform .2s}
+.feat-card:hover .feat-cta::after{transform:translateX(4px)}
+
+/* CTA STRIP */
+.cta-strip{background:var(--dark);padding:5rem 2.5rem;text-align:center}
+.cta-strip h2{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:800;color:var(--white);margin-bottom:1rem;letter-spacing:-1px}
+.cta-strip p{font-size:1.05rem;color:var(--gray-400);margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* ═══════════════ BMI PAGE ═══════════════ */
+.page-hero{background:var(--cream);padding:3.5rem 2.5rem 3rem;border-bottom:1px solid var(--gray-200)}
+.page-hero-inner{max-width:520px;margin:0 auto;text-align:center}
+.page-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--dark);margin-bottom:.5rem;letter-spacing:-0.5px}
+.page-sub{font-size:.95rem;color:var(--gray-600);line-height:1.7}
+.bmi-form-wrap{background:var(--white);border-radius:var(--r-xl);border:1px solid var(--gray-200);padding:2.25rem;box-shadow:var(--sh-sm)}
+
+/* ═══════════════ RESULT PAGE ═══════════════ */
+.result-hero{background:var(--cream);padding:2.5rem;border-bottom:1px solid var(--gray-200);text-align:center}
+.bmi-ring-wrap{display:flex;justify-content:center;margin:1.5rem 0}
+.bmi-num-big{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:800;line-height:1}
+.bmi-cat-text{font-size:1rem;font-weight:600;margin-top:6px}
+.bmi-scale-wrap{max-width:440px;margin:1.5rem auto 0}
+.bmi-scale{display:flex;height:10px;border-radius:999px;overflow:hidden}
+.bs-k{flex:2;background:#AED6F1}.bs-n{flex:2.5;background:#82E0AA}.bs-g{flex:2;background:#F9E79F}.bs-o{flex:2;background:#F1948A}
+.bmi-ptr-track{position:relative;height:0;margin-bottom:4px}
+.bmi-ptr-dot{position:absolute;top:-18px;width:14px;height:14px;background:var(--dark);border-radius:50%;border:2.5px solid var(--white);box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translateX(-50%);transition:left .7s cubic-bezier(.4,0,.2,1)}
+.bmi-scale-labels{display:flex;justify-content:space-between;font-size:.68rem;color:var(--gray-400);margin-top:6px}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.metric-card{background:var(--gray-100);border-radius:var(--r-md);padding:1.1rem;text-align:center}
+.metric-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:var(--dark)}
+.metric-label{font-size:.72rem;color:var(--gray-600);margin-top:3px;font-weight:500}
+.tips-box{background:var(--teal-light);border:1px solid rgba(46,196,182,.2);border-radius:var(--r-lg);padding:1.25rem 1.5rem;margin-top:1.5rem}
+.tips-title{font-weight:700;font-size:.85rem;color:var(--teal);margin-bottom:.6rem;display:flex;align-items:center;gap:6px}
+.tips-list{list-style:none}
+.tips-list li{font-size:.82rem;color:var(--gray-800);padding:2.5px 0 2.5px 14px;position:relative;line-height:1.5}
+.tips-list li::before{content:'•';position:absolute;left:0;color:var(--teal)}
+.goal-section{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-lg);padding:1.5rem;margin-top:1.5rem}
+.goal-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.goal-sub{font-size:.82rem;color:var(--gray-600);margin-bottom:1rem}
+.result-actions{display:flex;gap:.75rem;margin-top:1.5rem}
+
+/* ═══════════════ WORKOUT PAGE ═══════════════ */
+.wo-layout{display:grid;grid-template-columns:300px 1fr;gap:0;flex:1;min-height:0}
+.wo-sidebar{border-right:1px solid var(--gray-200);background:var(--gray-100);padding:1.5rem;overflow-y:auto}
+.wo-sidebar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:1rem}
+.wo-list{display:flex;flex-direction:column;gap:.5rem}
+.wo-item{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-md);padding:.85rem 1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.75rem}
+.wo-item:hover{border-color:var(--orange);background:var(--orange-light)}
+.wo-item.active{border-color:var(--orange);background:var(--orange-light);box-shadow:0 2px 12px rgba(255,107,53,.15)}
+.wo-item-emoji{font-size:1.5rem;flex-shrink:0;width:36px;text-align:center}
+.wo-item-info{flex:1;min-width:0}
+.wo-item-name{font-weight:600;font-size:.85rem;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wo-item-meta{font-size:.72rem;color:var(--gray-400);margin-top:1px}
+.wo-item-kal{font-size:.72rem;font-weight:700;color:var(--orange);white-space:nowrap}
+.wo-detail{padding:2rem;overflow-y:auto;background:var(--white)}
+.wo-detail-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:1.5rem}
+.wo-detail-emoji{font-size:4rem;background:var(--cream);width:90px;height:90px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wo-detail-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:var(--dark);margin-bottom:.4rem}
+.wo-detail-type{font-size:.8rem;color:var(--gray-400);font-weight:500;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.wo-stat-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.wo-stat{background:var(--gray-100);border-radius:var(--r-md);padding:.6rem 1rem;text-align:center;flex:1;min-width:80px}
+.wo-stat-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;color:var(--dark)}
+.wo-stat-label{font-size:.68rem;color:var(--gray-400);margin-top:2px;font-weight:500;text-transform:uppercase}
+.wo-desc-title{font-weight:700;font-size:.85rem;color:var(--dark);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.wo-desc-text{font-size:.9rem;line-height:1.75;color:var(--gray-600)}
+.wo-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.wo-tag{font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--orange-light);color:var(--orange)}
+.wo-day-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.wo-day-tab{padding:.4rem 1rem;border-radius:999px;border:1.5px solid var(--gray-200);font-size:.8rem;font-weight:600;cursor:pointer;background:var(--white);color:var(--gray-600);transition:all .2s}
+.wo-day-tab.active{background:var(--dark);color:var(--white);border-color:var(--dark)}
+.cat-filter{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.cat-chip{padding:5px 14px;border-radius:999px;border:1.5px solid var(--gray-200);font-size:.78rem;font-weight:600;cursor:pointer;background:var(--white);color:var(--gray-600);transition:all .2s;white-space:nowrap}
+.cat-chip.active{background:var(--orange);color:var(--white);border-color:var(--orange)}
+.cat-chip:hover:not(.active){border-color:var(--orange);color:var(--orange)}
+.bmi-banner{background:var(--orange-light);border:1px solid rgba(255,107,53,.2);border-radius:var(--r-md);padding:.9rem 1.25rem;display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.bmi-banner-info .bb-title{font-weight:700;font-size:.85rem;color:var(--orange);margin-bottom:2px}
+.bmi-banner-info .bb-sub{font-size:.78rem;color:var(--gray-600)}
+
+/* ═══════════════ MEAL PAGE ═══════════════ */
+.meal-section{flex:1;padding:2rem 2.5rem;background:var(--white)}
+.meal-container{max-width:1160px;margin:0 auto}
+.meal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.meal-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-lg);overflow:hidden;transition:all .25s;cursor:pointer}
+.meal-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px);border-color:rgba(255,107,53,.2)}
+.meal-img{height:160px;background-size:cover;background-position:center;position:relative;overflow:hidden;background-color:var(--cream)}
+.meal-img-emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,var(--cream) 0%,var(--cream-dark) 100%)}
+.meal-body{padding:1.1rem 1.25rem 1.25rem}
+.meal-type{font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--orange);margin-bottom:.3rem}
+.meal-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.4rem;line-height:1.3}
+.meal-desc{font-size:.8rem;line-height:1.6;color:var(--gray-600);margin-bottom:.85rem}
+.meal-nutrition{display:flex;gap:.4rem;flex-wrap:wrap}
+.mn-item{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.mn-cal{background:var(--orange-light);color:var(--orange)}
+.mn-pro{background:#EEF2FF;color:#5856D6}
+.mn-carb{background:#FFF8E1;color:#C68800}
+.mn-fat{background:#FDE8EA;color:#C0303B}
+.meal-section-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;color:var(--dark);margin-bottom:1rem;margin-top:2rem}
+.meal-section-title:first-child{margin-top:0}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{background:var(--dark);color:rgba(255,255,255,.5);padding:2rem;text-align:center;font-size:.82rem;margin-top:auto}
+footer strong{color:var(--white)}
+
+/* ═══════════════ ANIMATIONS ═══════════════ */
+.fade-up{animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.spin-slow{animation:spinSlow 12s linear infinite}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:900px){
+  .hero-inner,.features-grid,.how-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .wo-layout{grid-template-columns:1fr}
+  .wo-sidebar{display:none}
+  .nav-links button:not(.nav-cta){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HOME ══════════════════════ -->
+<div class="page active" id="page-home">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-links">
+    <button class="active" onclick="goTo('home')">Beranda</button>
+    <button onclick="goTo('bmi')">BMI Calculator</button>
+    <button onclick="goTo('workout')">Workout</button>
+    <button onclick="goTo('meal')">Meal Plan</button>
+    <button class="nav-cta" onclick="goTo('bmi')">Mulai Sekarang</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Platform Kesehatan Personal</div>
+      <h1 class="hero-title">
+        Wujudkan<br><em>Body Goals</em><br>Lewat HeltyHub
+      </h1>
+      <p class="hero-desc">Analisa berat badan ideal, atur porsi makan, dan dapatkan panduan olahraga personal dalam satu klik. Cara cerdas raih tubuh impianmu.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="goTo('bmi')">Mulai Sekarang</button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})">Cara Kerja</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mascot-wrap">
+        <!-- Mascot SVG -->
+        <svg class="mascot-svg" width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <ellipse cx="100" cy="200" rx="45" ry="55" fill="#FF6B35"/>
+          <!-- Shirt detail -->
+          <ellipse cx="100" cy="195" rx="38" ry="48" fill="#E0521B"/>
+          <!-- Shorts -->
+          <ellipse cx="100" cy="240" rx="40" ry="25" fill="#1C1917"/>
+          <!-- Left leg -->
+          <rect x="72" y="255" width="22" height="38" rx="11" fill="#F4A261"/>
+          <!-- Right leg -->
+          <rect x="108" y="255" width="22" height="38" rx="11" fill="#F4A261"/>
+          <!-- Left shoe -->
+          <ellipse cx="83" cy="293" rx="16" ry="8" fill="#1C1917"/>
+          <!-- Right shoe -->
+          <ellipse cx="119" cy="293" rx="16" ry="8" fill="#1C1917"/>
+          <!-- Left arm (raised) -->
+          <rect x="42" y="155" width="20" height="48" rx="10" fill="#F4A261" transform="rotate(-25 52 155)"/>
+          <!-- Right arm (raised) -->
+          <rect x="140" y="155" width="20" height="48" rx="10" fill="#F4A261" transform="rotate(25 150 155)"/>
+          <!-- Dumbbell left -->
+          <rect x="18" y="148" width="32" height="7" rx="3.5" fill="#1C1917"/>
+          <rect x="14" y="143" width="8" height="17" rx="4" fill="#FF6B35"/>
+          <rect x="46" y="143" width="8" height="17" rx="4" fill="#FF6B35"/>
+          <!-- Dumbbell right -->
+          <rect x="152" y="148" width="32" height="7" rx="3.5" fill="#1C1917"/>
+          <rect x="148" y="143" width="8" height="17" rx="4" fill="#FF6B35"/>
+          <rect x="180" y="143" width="8" height="17" rx="4" fill="#FF6B35"/>
+          <!-- Head -->
+          <circle cx="100" cy="105" r="48" fill="#F4A261"/>
+          <!-- Face shadow -->
+          <ellipse cx="100" cy="118" rx="32" ry="20" fill="#E8916A" opacity=".4"/>
+          <!-- Eyes -->
+          <circle cx="84" cy="98" r="8" fill="white"/>
+          <circle cx="116" cy="98" r="8" fill="white"/>
+          <circle cx="86" cy="99" r="5" fill="#1C1917"/>
+          <circle cx="118" cy="99" r="5" fill="#1C1917"/>
+          <!-- Eye shine -->
+          <circle cx="88" cy="97" r="2" fill="white"/>
+          <circle cx="120" cy="97" r="2" fill="white"/>
+          <!-- Smile -->
+          <path d="M86 114 Q100 126 114 114" stroke="#1C1917" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Cheeks -->
+          <circle cx="76" cy="110" r="8" fill="#FF6B35" opacity=".35"/>
+          <circle cx="124" cy="110" r="8" fill="#FF6B35" opacity=".35"/>
+          <!-- Hair -->
+          <ellipse cx="100" cy="60" rx="46" ry="20" fill="#1C1917"/>
+          <ellipse cx="68" cy="68" rx="14" ry="18" fill="#1C1917"/>
+          <ellipse cx="132" cy="68" rx="14" ry="18" fill="#1C1917"/>
+          <!-- Sweat drop -->
+          <ellipse cx="140" cy="78" rx="5" ry="7" fill="#AED6F1"/>
+          <polygon points="140,68 136,78 144,78" fill="#AED6F1"/>
+          <!-- Headband -->
+          <rect x="56" y="72" width="88" height="12" rx="6" fill="#2EC4B6"/>
+          <rect x="92" y="68" width="16" height="8" rx="4" fill="#2EC4B6"/>
+        </svg>
+
+        <!-- Floating Cards -->
+        <div class="fc fc1">
+          <div class="fc-label">📊 BMI Score</div>
+          <div class="fc-val">22.4</div>
+          <div class="fc-sub">Normal — Ideal ✓</div>
+          <div class="fc-bar"><div class="fc-bar-fill"></div></div>
+        </div>
+        <div class="fc fc2">
+          <div class="fc-label">🔥 Workout</div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--dark);margin-top:4px">Cardio 30 min</div>
+          <div class="fc-sub">~280 kal terbakar</div>
+        </div>
+        <div class="fc fc3">
+          <div class="fc-label">🥗 Meal Hari Ini</div>
+          <div class="fc-meal-list">
+            <div class="fc-meal-item"><div class="fc-dot"></div>Oat dengan Buah</div>
+            <div class="fc-meal-item"><div class="fc-dot"></div>Ayam Panggang</div>
+            <div class="fc-meal-item"><div class="fc-dot"></div>Salad Sayur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how-section">
+  <div style="text-align:center;max-width:1160px;margin:0 auto">
+    <div class="badge badge-orange" style="margin-bottom:1rem">Cara Kerja</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;letter-spacing:-1px;color:var(--dark);margin-bottom:.75rem">Tiga Langkah Mudah</h2>
+    <p style="font-size:1rem;color:var(--gray-600);max-width:440px;margin:0 auto;line-height:1.7">Dari analisis hingga aksi, semuanya terhubung dan personal untukmu.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-item">
+      <div class="how-icon-wrap">⚖️</div>
+      <div class="how-num">01 — Analisis</div>
+      <div class="how-title">Ukur Kondisi Tubuh</div>
+      <p class="how-desc">Masukkan data tinggi, berat, dan aktivitasmu. Sistem kami menghitung BMI, berat ideal, dan kebutuhan kalori harianmu secara akurat.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-icon-wrap">🏋️</div>
+      <div class="how-num">02 — Rencana</div>
+      <div class="how-title">Dapat Rencana Personal</div>
+      <p class="how-desc">Berdasarkan hasil analisis, kamu mendapat rekomendasi workout dan meal plan yang disesuaikan khusus dengan kondisi dan tujuanmu.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-icon-wrap">🎯</div>
+      <div class="how-num">03 — Aksi</div>
+      <div class="how-title">Mulai & Raih Goals</div>
+      <p class="how-desc">Ikuti panduan olahraga dan pola makan yang sudah disiapkan. Pantau progress dan raih tubuh impianmu secara konsisten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div style="text-align:center;max-width:1160px;margin:0 auto">
+    <div class="badge badge-dark" style="margin-bottom:1rem">Fitur Utama</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;letter-spacing:-1px;color:var(--dark)">Semua Dalam Satu Platform</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" onclick="goTo('bmi')">
+      <span class="feat-emoji">⚖️</span>
+      <div class="feat-title">Smart BMI & Weight Calculator</div>
+      <p class="feat-desc">Tidak sekadar menghitung berat badan ideal, tapi juga menganalisis komposisi tubuh secara mendalam untuk bantu tentukan target yang realistis.</p>
+      <span class="feat-cta">Coba Sekarang</span>
+    </div>
+    <div class="feat-card" onclick="goTo('workout')">
+      <span class="feat-emoji">🏋️</span>
+      <div class="feat-title">Personalized Workout Plan</div>
+      <p class="feat-desc">Dapatkan rekomendasi aktivitas fisik yang sesuai profil, kebugaran, dan tujuanmu. Mulai dari kardio hingga beban, dirancang efektif membakar kalori.</p>
+      <span class="feat-cta">Lihat Workout</span>
+    </div>
+    <div class="feat-card" onclick="goTo('meal')">
+      <span class="feat-emoji">🥗</span>
+      <div class="feat-title">Tailored Meal Recommendation</div>
+      <p class="feat-desc">Atur pola makan dengan rekomendasi menu sehat bergizi seimbang. Resep praktis yang dirancang khusus untuk mendukung transformasi tubuhmu.</p>
+      <span class="feat-cta">Lihat Meal Plan</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="badge badge-orange" style="margin-bottom:1.25rem">Siap Memulai?</div>
+  <h2>Tubuh Impianmu<br><em style="font-style:italic;color:var(--orange)">Dimulai Hari Ini</em></h2>
+  <p>Gratis, personal, dan langsung bisa dicoba. Tidak perlu daftar atau download aplikasi.</p>
+  <button class="btn btn-primary btn-lg" onclick="goTo('bmi')">Analisis Tubuhku Sekarang</button>
+</section>
+
+<footer><strong>HeltyHub</strong> — Platform Kesehatan Personal · Dibuat dengan ❤️ untuk Indonesia</footer>
+</div>
+
+<!-- ══════════════════════ BMI PAGE ══════════════════════ -->
+<div class="page" id="page-bmi">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-links">
+    <button onclick="goTo('home')">Beranda</button>
+    <button class="active" onclick="goTo('bmi')">BMI Calculator</button>
+    <button onclick="goTo('workout')">Workout</button>
+    <button onclick="goTo('meal')">Meal Plan</button>
+    <button class="nav-cta" onclick="goTo('bmi')">Mulai Sekarang</button>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-orange" style="margin-bottom:.75rem">⚖️ Smart Calculator</div>
+    <h1 class="page-title">BMI & Weight Analyzer</h1>
+    <p class="page-sub">Masukkan data dirimu untuk mendapatkan analisis komposisi tubuh yang akurat dan personal.</p>
+  </div>
+</div>
+<section class="section-sm" style="flex:1">
+  <div class="container-xs">
+    <div class="bmi-form-wrap fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama (Opsional)</label>
+          <input class="form-control" type="text" id="bmi-name" placeholder="Nama kamu...">
+        </div>
+        <div class="form-group">
+          <label>Usia (tahun)</label>
+          <input class="form-control" type="number" id="bmi-age" placeholder="25" min="10" max="100">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Jenis Kelamin</label>
+        <div class="radio-group" id="gender-group">
+          <div class="radio-option selected" data-val="pria" onclick="selectRadio('gender-group',this)">👨 Pria</div>
+          <div class="radio-option" data-val="wanita" onclick="selectRadio('gender-group',this)">👩 Wanita</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tinggi Badan (cm)</label>
+          <input class="form-control" type="number" id="bmi-height" placeholder="170" min="100" max="250">
+        </div>
+        <div class="form-group">
+          <label>Berat Badan (kg)</label>
+          <input class="form-control" type="number" id="bmi-weight" placeholder="65" min="20" max="300">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Level Aktivitas Saat Ini</label>
+        <div class="radio-group" id="activity-group">
+          <div class="radio-option selected" data-val="sedentary" onclick="selectRadio('activity-group',this)">🛋️ Sangat Santai</div>
+          <div class="radio-option" data-val="light" onclick="selectRadio('activity-group',this)">🚶 Ringan</div>
+          <div class="radio-option" data-val="moderate" onclick="selectRadio('activity-group',this)">🏃 Sedang</div>
+          <div class="radio-option" data-val="active" onclick="selectRadio('activity-group',this)">💪 Aktif</div>
+        </div>
+      </div>
+      <div id="bmi-error" style="color:#E84855;font-size:.85rem;margin-bottom:1rem;display:none">⚠️ Mohon isi tinggi dan berat badan terlebih dahulu.</div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="calculateBMI()">⚡ Analisis Sekarang</button>
+    </div>
+  </div>
+</section>
+<footer><strong>HeltyHub</strong> — Platform Kesehatan Personal</footer>
+</div>
+
+<!-- ══════════════════════ RESULT PAGE ══════════════════════ -->
+<div class="page" id="page-result">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-links">
+    <button onclick="goTo('home')">Beranda</button>
+    <button onclick="goTo('bmi')">BMI Calculator</button>
+    <button onclick="goTo('workout')">Workout</button>
+    <button onclick="goTo('meal')">Meal Plan</button>
+    <button class="nav-cta" onclick="goTo('bmi')">Hitung Ulang</button>
+  </div>
+</nav>
+<section class="section-sm" style="flex:1;background:var(--cream)">
+  <div class="container-sm fade-up">
+    <!-- BMI Display -->
+    <div style="background:var(--white);border-radius:var(--r-xl);border:1px solid var(--gray-200);padding:2rem;margin-bottom:1.5rem;text-align:center;box-shadow:var(--sh-sm)">
+      <div style="font-size:.72rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem">Hasil Analisis BMI</div>
+      <div class="bmi-num-big" id="res-bmi-num">—</div>
+      <div class="bmi-cat-text" id="res-bmi-cat">—</div>
+      <div class="bmi-scale-wrap">
+        <div class="bmi-ptr-track"><div class="bmi-ptr-dot" id="bmi-ptr"></div></div>
+        <div class="bmi-scale"><div class="bs-k"></div><div class="bs-n"></div><div class="bs-g"></div><div class="bs-o"></div></div>
+        <div class="bmi-scale-labels">
+          <span>Kurus<br>&lt;18.5</span>
+          <span style="text-align:center">Normal<br>18.5–24.9</span>
+          <span style="text-align:center">Gemuk<br>25–29.9</span>
+          <span style="text-align:right">Obesitas<br>&gt;30</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-row">
+      <div class="metric-card"><div class="metric-val" id="res-ideal">—</div><div class="metric-label">Berat Ideal (kg)</div></div>
+      <div class="metric-card"><div class="metric-val" id="res-kalori">—</div><div class="metric-label">Kalori Harian</div></div>
+      <div class="metric-card"><div class="metric-val" id="res-selisih">—</div><div class="metric-label" id="res-selisih-lbl">Selisih (kg)</div></div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips-box">
+      <div class="tips-title">💡 Rekomendasi Untuk Kamu</div>
+      <ul class="tips-list" id="res-tips"></ul>
+    </div>
+
+    <!-- Tujuan (dipindah ke sini!) -->
+    <div class="goal-section">
+      <div class="goal-title">🎯 Apa Tujuan Utamamu?</div>
+      <p class="goal-sub">Sekarang kamu sudah tahu kondisi tubuhmu. Pilih tujuan agar rekomendasi workout & meal makin personal.</p>
+      <div class="radio-group" id="goal-group">
+        <div class="radio-option selected" data-val="turun" onclick="selectRadio('goal-group',this)">📉 Turun Berat</div>
+        <div class="radio-option" data-val="naik" onclick="selectRadio('goal-group',this)">📈 Naik Berat</div>
+        <div class="radio-option" data-val="jaga" onclick="selectRadio('goal-group',this)">⚖️ Jaga Berat</div>
+        <div class="radio-option" data-val="sehat" onclick="selectRadio('goal-group',this)">💚 Hidup Sehat</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="setGoalAndGo('workout')">🏋️ Lihat Workout Plan</button>
+      <button class="btn btn-dark" style="flex:1" onclick="setGoalAndGo('meal')">🥗 Lihat Meal Plan</button>
+      <button class="btn btn-outline" onclick="goTo('bmi')">🔄 Hitung Ulang</button>
+    </div>
+  </div>
+</section>
+<footer><strong>HeltyHub</strong> — Platform Kesehatan Personal</footer>
+</div>
+
+<!-- ══════════════════════ WORKOUT PAGE ══════════════════════ -->
+<div class="page" id="page-workout">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-links">
+    <button onclick="goTo('home')">Beranda</button>
+    <button onclick="goTo('bmi')">BMI Calculator</button>
+    <button class="active" onclick="goTo('workout')">Workout</button>
+    <button onclick="goTo('meal')">Meal Plan</button>
+    <button class="nav-cta" onclick="goTo('bmi')">Update Data</button>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-teal" style="margin-bottom:.75rem">🏋️ Personalized Plan</div>
+    <h1 class="page-title">Workout Recommendation</h1>
+    <p class="page-sub">Rekomendasi olahraga disesuaikan kondisi dan tujuanmu.</p>
+  </div>
+</div>
+
+<!-- Day Tabs + Filter above layout -->
+<div style="padding:1.25rem 2.5rem;border-bottom:1px solid var(--gray-200);background:var(--white)">
+  <div class="cat-filter" id="wo-cat-filter">
+    <div class="cat-chip active" data-cat="semua" onclick="filterWo('semua',this)">Semua</div>
+    <div class="cat-chip" data-cat="kurus" onclick="filterWo('kurus',this)">💪 Penambah Massa</div>
+    <div class="cat-chip" data-cat="normal" onclick="filterWo('normal',this)">⚖️ Maintenance</div>
+    <div class="cat-chip" data-cat="gemuk" onclick="filterWo('gemuk',this)">🔥 Pembakaran Lemak</div>
+    <div class="cat-chip" data-cat="obese" onclick="filterWo('obese',this)">🚶 Pemula</div>
+    <div class="cat-chip" data-cat="kardio" onclick="filterWo('kardio',this)">❤️ Kardio</div>
+    <div class="cat-chip" data-cat="beban" onclick="filterWo('beban',this)">🏋️ Beban</div>
+  </div>
+  <div class="bmi-banner" id="wo-banner" style="display:none">
+    <div style="font-size:1.3rem">📊</div>
+    <div class="bmi-banner-info"><div class="bb-title" id="wo-banner-title">Data BMI terdeteksi</div><div class="bb-sub">Workout sudah disesuaikan. Filter bisa kamu ubah kapan saja.</div></div>
+    <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.78rem" onclick="goTo('bmi')">Update</button>
+  </div>
+</div>
+
+<div class="wo-layout" style="flex:1">
+  <div class="wo-sidebar">
+    <div class="wo-sidebar-title">Pilih Workout</div>
+    <div class="wo-list" id="wo-list"></div>
+  </div>
+  <div class="wo-detail" id="wo-detail">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--gray-400);text-align:center;padding:3rem">
+      <div style="font-size:3rem;margin-bottom:1rem">👈</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gray-400)">Pilih workout dari daftar kiri</div>
+      <div style="font-size:.85rem;margin-top:.4rem">Klik salah satu untuk lihat detail & panduan lengkap</div>
+    </div>
+  </div>
+</div>
+<footer><strong>HeltyHub</strong> — Platform Kesehatan Personal</footer>
+</div>
+
+<!-- ══════════════════════ MEAL PAGE ══════════════════════ -->
+<div class="page" id="page-meal">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-links">
+    <button onclick="goTo('home')">Beranda</button>
+    <button onclick="goTo('bmi')">BMI Calculator</button>
+    <button onclick="goTo('workout')">Workout</button>
+    <button class="active" onclick="goTo('meal')">Meal Plan</button>
+    <button class="nav-cta" onclick="goTo('bmi')">Update Data</button>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-teal" style="margin-bottom:.75rem">🥗 Nutrition Plan</div>
+    <h1 class="page-title">Meal Recommendation</h1>
+    <p class="page-sub">Rekomendasi makanan sehat bergizi yang disesuaikan kebutuhan kalorimu.</p>
+  </div>
+</div>
+<div class="meal-section">
+  <div class="meal-container">
+    <div class="bmi-banner" id="meal-banner" style="display:none;margin-bottom:1.25rem">
+      <div style="font-size:1.3rem">🥗</div>
+      <div class="bmi-banner-info"><div class="bb-title" id="meal-banner-title">Target kalori terdeteksi</div><div class="bb-sub">Meal plan sudah disesuaikan kebutuhan harianmu.</div></div>
+      <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.78rem" onclick="goTo('bmi')">Update</button>
+    </div>
+    <!-- Search & Sort Bar -->
+    <div style="display:flex;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center">
+      <div style="flex:1;min-width:220px;position:relative">
+        <input id="meal-search-input" type="text" placeholder="🔍 Cari menu makanan..." oninput="linearSearchMenu(this.value)"
+          style="width:100%;padding:.7rem 1.1rem;border:1.5px solid var(--gray-200);border-radius:999px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--dark);outline:none;transition:border-color .2s"
+          onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--gray-200)'">
+      </div>
+      <button onclick="bubbleSortMenu('asc')" class="btn btn-outline" style="padding:.6rem 1.2rem;font-size:.82rem;border-radius:999px">⬆ Kalori Terendah</button>
+      <button onclick="bubbleSortMenu('desc')" class="btn btn-outline" style="padding:.6rem 1.2rem;font-size:.82rem;border-radius:999px">⬇ Kalori Tertinggi</button>
+      <button onclick="resetMeal()" class="btn" style="padding:.6rem 1.1rem;font-size:.82rem;border-radius:999px;background:var(--gray-200);color:var(--gray-800)">↺ Reset</button>
+    </div>
+    <div id="meal-search-info" style="font-size:.8rem;color:var(--gray-400);margin-bottom:.75rem;min-height:1.2em"></div>
+    <!-- Filter -->
+    <div class="cat-filter" id="meal-filter" style="margin-bottom:1.5rem">
+      <div class="cat-chip active" data-cat="semua" onclick="filterMeal('semua',this)">Semua</div>
+      <div class="cat-chip" data-cat="sarapan" onclick="filterMeal('sarapan',this)">🌅 Sarapan</div>
+      <div class="cat-chip" data-cat="makan-siang" onclick="filterMeal('makan-siang',this)">☀️ Makan Siang</div>
+      <div class="cat-chip" data-cat="makan-malam" onclick="filterMeal('makan-malam',this)">🌙 Makan Malam</div>
+      <div class="cat-chip" data-cat="snack" onclick="filterMeal('snack',this)">🍎 Snack</div>
+      <div class="cat-chip" data-cat="diet" onclick="filterMeal('diet',this)">📉 Rendah Kalori</div>
+      <div class="cat-chip" data-cat="bulking" onclick="filterMeal('bulking',this)">📈 Tinggi Protein</div>
+    </div>
+    <div class="meal-grid" id="meal-grid"></div>
+  </div>
+</div>
+<footer><strong>HeltyHub</strong> — Platform Kesehatan Personal</footer>
+</div>
+
+<script>
+/* ── STATE ── */
+let userData={name:'',age:0,gender:'pria',height:0,weight:0,activity:'sedentary',goal:'turun',bmi:0,bmiCategory:'',idealWeight:0,dailyCalories:0};
+
+/* ── NAV ── */
+function goTo(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const t=document.getElementById('page-'+p);
+  if(t){t.classList.add('active');window.scrollTo(0,0)}
+  if(p==='workout')initWorkout();
+  if(p==='meal')initMeal();
+  if(p==='result')renderResult();
+}
+function selectRadio(g,el){
+  document.querySelectorAll('#'+g+' .radio-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function getSelected(g){const s=document.querySelector('#'+g+' .radio-option.selected');return s?s.dataset.val:null}
+
+/* ── BMI CALC ── */
+function calculateBMI(){
+  const h=parseFloat(document.getElementById('bmi-height').value);
+  const w=parseFloat(document.getElementById('bmi-weight').value);
+  const err=document.getElementById('bmi-error');
+  if(!h||!w||h<100||w<20){err.style.display='block';return}
+  err.style.display='none';
+  userData.name=document.getElementById('bmi-name').value||'Kamu';
+  userData.age=parseInt(document.getElementById('bmi-age').value)||25;
+  userData.gender=getSelected('gender-group');
+  userData.height=h;userData.weight=w;
+  userData.activity=getSelected('activity-group');
+  const hm=h/100;
+  userData.bmi=parseFloat((w/(hm*hm)).toFixed(1));
+  if(userData.bmi<18.5)userData.bmiCategory='kurus';
+  else if(userData.bmi<25)userData.bmiCategory='normal';
+  else if(userData.bmi<30)userData.bmiCategory='gemuk';
+  else userData.bmiCategory='obese';
+  userData.idealWeight=parseFloat((userData.gender==='pria'?50+0.906*(h-152.4):45.5+0.906*(h-152.4)).toFixed(1));
+  let bmr=userData.gender==='pria'?10*w+6.25*h-5*userData.age+5:10*w+6.25*h-5*userData.age-161;
+  const am={sedentary:1.2,light:1.375,moderate:1.55,active:1.725};
+  userData.dailyCalories=Math.round(bmr*(am[userData.activity]||1.2));
+  userData.goal='turun';
+  goTo('result');
+}
+
+/* ── RESULT ── */
+function renderResult(){
+  if(!userData.bmi)return;
+  document.getElementById('res-bmi-num').textContent=userData.bmi;
+  const cl={kurus:'#3B9FD4',normal:'#27AE60',gemuk:'#F39C12',obese:'#E74C3C'};
+  const lb={kurus:'😟 Kurus (Underweight)',normal:'😊 Normal — Ideal',gemuk:'⚠️ Gemuk (Overweight)',obese:'🚨 Obesitas'};
+  const ce=document.getElementById('res-bmi-cat');
+  ce.textContent=lb[userData.bmiCategory];ce.style.color=cl[userData.bmiCategory];
+  const bmi=userData.bmi;
+  let pct;
+  if(bmi<=16)pct=0;else if(bmi<=18.5)pct=(bmi-16)/(18.5-16)*23;
+  else if(bmi<=25)pct=23+(bmi-18.5)/(25-18.5)*29;
+  else if(bmi<=30)pct=52+(bmi-25)/(30-25)*23;
+  else pct=Math.min(75+(bmi-30)/10*25,100);
+  document.getElementById('bmi-ptr').style.left=pct+'%';
+  document.getElementById('res-ideal').textContent=userData.idealWeight+' kg';
+  document.getElementById('res-kalori').textContent=userData.dailyCalories.toLocaleString();
+  const diff=parseFloat((userData.weight-userData.idealWeight).toFixed(1));
+  document.getElementById('res-selisih').textContent=(diff>0?'+':'')+diff+' kg';
+  document.getElementById('res-selisih-lbl').textContent=diff>0?'Kelebihan':diff<0?'Kekurangan':'Sudah Ideal!';
+  const tips={
+    kurus:['Tingkatkan kalori 200–300 kal/hari secara bertahap','Fokus latihan beban untuk membangun massa otot','Konsumsi protein tinggi: ayam, telur, tempe, tahu','Makan 5–6 kali sehari dengan porsi lebih kecil','Prioritaskan strength training daripada kardio'],
+    normal:['Pertahankan pola makan seimbang dan bervariasi','Kombinasikan kardio dan latihan beban 3–4x/minggu','Jaga hidrasi minimal 2 liter air per hari','Istirahat cukup 7–8 jam per malam','Monitor berat secara rutin setiap minggu'],
+    gemuk:['Kurangi kalori 300–500 kal/hari dari kebutuhan','Perbanyak kardio: jalan cepat, bersepeda, renang','Kurangi makanan tinggi gula dan lemak jenuh','Perbanyak sayur, buah, dan protein lean','Catat asupan makan harian untuk lebih sadar'],
+    obese:['Konsultasi dokter atau ahli gizi sebelum program intensif','Mulai jalan kaki 20–30 menit per hari','Kurangi makanan olahan, fast food, minuman manis','Target realistis: turun 0.5–1 kg per minggu','Cari support system atau komunitas diet sehat']
+  };
+  document.getElementById('res-tips').innerHTML=(tips[userData.bmiCategory]||[]).map(t=>`<li>${t}</li>`).join('');
+  // Reset goal default based on category
+  const defaultGoal={kurus:'naik',normal:'jaga',gemuk:'turun',obese:'turun'}[userData.bmiCategory]||'turun';
+  document.querySelectorAll('#goal-group .radio-option').forEach(o=>{
+    o.classList.remove('selected');
+    if(o.dataset.val===defaultGoal)o.classList.add('selected');
+  });
+  userData.goal=defaultGoal;
+}
+
+function setGoalAndGo(page){
+  userData.goal=getSelected('goal-group')||userData.goal;
+  const am={sedentary:1.2,light:1.375,moderate:1.55,active:1.725};
+  let bmr=userData.gender==='pria'?10*userData.weight+6.25*userData.height-5*userData.age+5:10*userData.weight+6.25*userData.height-5*userData.age-161;
+  let tdee=Math.round(bmr*(am[userData.activity]||1.2));
+  if(userData.goal==='turun')tdee-=300;
+  else if(userData.goal==='naik')tdee+=300;
+  userData.dailyCalories=tdee;
+  goTo(page);
+}
+
+/* ══════════════════════ WORKOUT DB ══════════════════════ */
+const workoutDB=[
+  {id:1,title:'Squat Barbell',cat:'kurus',type:'Beban',emoji:'🏋️',desc:'Latihan compound terbaik untuk membangun massa otot kaki dan glute. Lakukan dengan teknik yang benar — punggung lurus, lutut mengikuti arah jari kaki.',tags:['4 Set','8–10 Rep','Rest 2 min'],kal:'250–350 kal/jam',dur:'45 min',level:'Menengah',otot:'Paha, Glute, Core',steps:['Berdiri dengan kaki selebar bahu, barbell di punggung atas.','Turunkan tubuh seolah duduk — paha sejajar lantai.','Dorong kembali ke atas melalui tumit.','Jaga dada tegak dan punggung lurus sepanjang gerakan.']},
+  {id:2,title:'Deadlift',cat:'kurus',type:'Beban',emoji:'💀',desc:'Raja semua latihan. Membangun kekuatan seluruh tubuh terutama punggung bawah, hamstring, dan glute. Wajib ada dalam program bulking.',tags:['3 Set','6–8 Rep','Rest 3 min'],kal:'300–400 kal/jam',dur:'40 min',level:'Menengah',otot:'Punggung, Hamstring, Glute',steps:['Kaki selebar pinggul, bar di atas mid-foot.','Condong ke depan, pegang bar selebar bahu.','Dorong lantai, angkat bar dekat tubuh.','Luruskan pinggul dan lutut secara bersamaan hingga berdiri tegak.']},
+  {id:3,title:'Bench Press',cat:'kurus',type:'Beban',emoji:'🤜',desc:'Latihan utama untuk dada, bahu anterior, dan trisep. Fundamental untuk upper body strength dan massa dada yang penuh.',tags:['4 Set','8–10 Rep','Rest 2 min'],kal:'200–280 kal/jam',dur:'40 min',level:'Menengah',otot:'Dada, Bahu, Trisep',steps:['Berbaring di bench, mata di bawah bar.','Pegang bar selebar satu setengah bahu.','Turunkan bar ke dada bagian bawah secara terkontrol.','Dorong bar ke atas dengan kuat, jaga siku tidak terlalu mengembang.']},
+  {id:4,title:'Pull-Up',cat:'kurus',type:'Beban',emoji:'🧗',desc:'Latihan terbaik untuk lebar punggung dan bisep. Gunakan beban tambahan bila bisa lebih dari 12 rep. Indikator kekuatan tubuh atas yang sejati.',tags:['4 Set','Max Rep','Rest 90 det'],kal:'200–260 kal/jam',dur:'30 min',level:'Menengah–Berat',otot:'Lats, Bisep, Mid-Back',steps:['Pegang pull-up bar selebar bahu, telapak tangan menjauhi wajah.','Tarik tubuh ke atas hingga dagu melewati bar.','Turunkan perlahan dalam 2–3 detik.','Jangan gunakan momentum ayunan kaki.']},
+  {id:5,title:'HIIT Circuit',cat:'normal',type:'Kardio',emoji:'⚡',desc:'Kombinasi latihan intensitas tinggi dan rendah bergantian. Efektif mempertahankan komposisi tubuh dan meningkatkan kapasitas kardiovaskular.',tags:['4 Ronde','20 det kerja','10 det istirahat'],kal:'400–600 kal/jam',dur:'30 min',level:'Menengah',otot:'Full Body',steps:['Ronde 1: Jumping jack → Push-up → High knee → Squat jump','Istirahat 60 detik antar ronde.','Ronde 2–4: Ulangi dengan intensitas ditingkatkan.','Cool down 5 menit dengan peregangan statis.']},
+  {id:6,title:'Functional Training',cat:'normal',type:'Beban',emoji:'🤸',desc:'Latihan yang meniru gerakan sehari-hari: squat, lunge, push, pull, hinge. Meningkatkan kualitas gerak dan kekuatan fungsional tubuh.',tags:['3 Set','12–15 Rep','Rest 60 det'],kal:'280–380 kal/jam',dur:'45 min',level:'Semua Level',otot:'Full Body',steps:['Goblet squat → Dumbbell Romanian deadlift','Push-up variasi → Dumbbell row','Reverse lunge → Farmer carry','Plank hold 60 detik sebagai finisher.']},
+  {id:7,title:'Yoga Power Flow',cat:'normal',type:'Fleksibilitas',emoji:'🧘',desc:'Kombinasi kekuatan, fleksibilitas, dan mindfulness. Bagus untuk recovery aktif dan kesehatan sendi jangka panjang.',tags:['60 menit','Dinamis','Hold 30 det'],kal:'200–280 kal/jam',dur:'60 min',level:'Pemula–Menengah',otot:'Full Body, Core',steps:['Mulai dengan Sun Salutation 5 putaran.','Warrior I → II → III sequence.','Chair pose → Plank → Downward dog.','Tutup dengan Savasana 5 menit.']},
+  {id:8,title:'Cycling / Sepeda',cat:'gemuk',type:'Kardio',emoji:'🚴',desc:'Kardio low-impact sangat baik untuk lutut. Bisa di luar ruangan atau stationary bike. Sangat efektif membakar lemak tanpa tekanan sendi tinggi.',tags:['Steady atau Interval','30–60 menit','RPM 70–90'],kal:'300–600 kal/jam',dur:'45 min',level:'Semua Level',otot:'Paha, Betis, Glute',steps:['Atur ketinggian sadel — lutut sedikit bengkok di bawah pedal.','Warm-up 5 menit kecepatan santai.','Interval: 3 menit sedang, 1 menit cepat, ulangi 8x.','Cool down 5 menit kecepatan sangat santai.']},
+  {id:9,title:'Jump Rope',cat:'gemuk',type:'Kardio',emoji:'🪢',desc:'Salah satu latihan pembakaran kalori tertinggi per menit. Murah, mudah, efektif. 10 menit setara 100 kalori. Tingkatkan durasi secara bertahap.',tags:['Interval','10 menit On','2 menit Off'],kal:'500–800 kal/jam',dur:'20 min',level:'Pemula–Menengah',otot:'Betis, Bahu, Kardio',steps:['Pilih panjang tali yang pas — ujung setinggi ketiak.','Mulai dengan single jump 2 menit, istirahat 1 menit.','Tingkatkan: 3 menit x 5 set dengan istirahat 90 detik.','Advanced: tambahkan double under atau alternate foot.']},
+  {id:10,title:'Treadmill Incline Walk',cat:'gemuk',type:'Kardio',emoji:'🏔️',desc:'Berjalan dengan kemiringan tinggi membakar kalori hampir setara jogging tanpa tekanan sendi. Sangat disarankan untuk pemula yang ingin bakar lemak.',tags:['Incline 10–15%','30–45 menit','5–6 km/h'],kal:'350–500 kal/jam',dur:'45 min',level:'Pemula',otot:'Glute, Hamstring, Betis',steps:['Set incline ke 10–15%, kecepatan 5–6 km/h.','Jangan pegang handle treadmill — biarkan tangan berayun alami.','Jaga postur tegak, pandangan lurus ke depan.','Tingkatkan incline 1% per minggu seiring fitness meningkat.']},
+  {id:11,title:'Jalan Kaki Program',cat:'obese',type:'Kardio',emoji:'🚶',desc:'Program jalan kaki bertahap mulai 15 menit, naik 5 menit tiap minggu. Starting point yang aman dan terbukti efektif untuk pemula dengan berat berlebih.',tags:['Mulai 15 menit','Naik 5 min/minggu','Target 45 menit'],kal:'150–250 kal/jam',dur:'15–45 menit',level:'Pemula',otot:'Kaki, Kardio',steps:['Minggu 1–2: Jalan kaki 15 menit, 5x seminggu.','Minggu 3–4: Naikkan ke 20–25 menit.','Minggu 5–8: Target 30–45 menit per sesi.','Gunakan sepatu yang sesuai dan jaga hidrasi.']},
+  {id:12,title:'Chair Exercises',cat:'obese',type:'Beban',emoji:'🪑',desc:'Latihan kekuatan menggunakan kursi sebagai support. Sangat aman untuk sendi dan sudah terbukti efektif membangun kekuatan dasar.',tags:['3 Set','10–15 Rep','Rest 2 menit'],kal:'100–180 kal/jam',dur:'30 menit',level:'Pemula',otot:'Paha, Lengan, Core',steps:['Seated leg raises: duduk tegak, angkat kaki lurus 10x.','Seated marching: angkat lutut bergantian 30 detik.','Chair push-up: tangan di pinggir kursi, dorong tubuh.','Seated torso twist: putar badan kiri-kanan dengan tangan di dada.']},
+  {id:13,title:'Jogging',cat:'kardio',type:'Kardio',emoji:'🏃',desc:'Latihan kardio klasik paling mudah dilakukan. Mulai dengan interval jalan-lari, tingkatkan perlahan. Bagus untuk kebugaran dan kesehatan jantung.',tags:['Interval atau Steady','20–30 menit','Pace Nyaman'],kal:'350–600 kal/jam',dur:'30 menit',level:'Semua Level',otot:'Paha, Betis, Kardio',steps:['Warm-up: jalan cepat 5 menit.','Jog 2 menit → jalan 1 menit, ulangi 8x.','Jaga postur — kepala tegak, bahu rileks, tangan tidak mengepal keras.','Cool down: jalan santai + peregangan betis dan paha.']},
+  {id:14,title:'Badminton',cat:'kardio',type:'Kardio',emoji:'🏸',desc:'Olahraga kardio menyenangkan yang juga melatih refleks, koordinasi, dan kecepatan reaksi. Lebih enak karena dimainkan bersama orang lain.',tags:['Match Play','45–60 menit','Kompetitif'],kal:'400–600 kal/jam',dur:'60 menit',level:'Semua Level',otot:'Lengan, Kaki, Kardio',steps:['Warm-up ringan 5–10 menit.','Mulai rally santai untuk mengatur ritme.','Variasikan smash, drop shot, dan clear untuk memaksimalkan gerakan.','Cool down dan peregangan bahu setelah bermain.']},
+  {id:15,title:'Plank Progression',cat:'beban',type:'Beban',emoji:'🧱',desc:'Program plank bertahap dari 20 detik hingga 3 menit. Membangun core stability yang kuat sebagai fondasi semua latihan lainnya.',tags:['3 Set','Max Hold','Rest 60 det'],kal:'150–200 kal/jam',dur:'20 menit',level:'Semua Level',otot:'Core, Bahu, Punggung',steps:['Posisi plank: siku di bawah bahu, tubuh lurus dari kepala ke tumit.','Minggu 1: 3x20 detik. Minggu 2: 3x30 detik.','Variasi: side plank, plank dengan leg raise, plank to push-up.','Jangan biarkan pinggul turun atau naik terlalu tinggi.']},
+  {id:16,title:'Dumbbell Full Body',cat:'beban',type:'Beban',emoji:'🏋️',desc:'Program latihan dumbbell mencakup semua kelompok otot utama dalam satu sesi. Efisien dan efektif untuk kebugaran menyeluruh.',tags:['3 Set','10–12 Rep','Rest 90 det'],kal:'280–380 kal/jam',dur:'50 menit',level:'Pemula–Menengah',otot:'Full Body',steps:['Dumbbell squat (kaki) → Dumbbell chest press (dada)','Dumbbell bent-over row (punggung) → Dumbbell shoulder press (bahu)','Dumbbell bicep curl → Tricep overhead extension','Dumbbell lunge → Romanian deadlift sebagai finisher.']},
+];
+
+/* ══════════════════════ WORKOUT RENDER ══════════════════════ */
+let currentWoCat='semua';
+let activeWoId=null;
+
+function initWorkout(){
+  // Banner
+  const banner=document.getElementById('wo-banner');
+  if(userData.bmi){
+    banner.style.display='flex';
+    const cn={kurus:'Kurus',normal:'Normal',gemuk:'Overweight',obese:'Obesitas'};
+    document.getElementById('wo-banner-title').textContent='BMI '+userData.bmi+' — '+cn[userData.bmiCategory]+'. Workout di bawah sudah disesuaikan.';
+    const autoMap={kurus:'kurus',normal:'normal',gemuk:'gemuk',obese:'obese'};
+    currentWoCat=autoMap[userData.bmiCategory]||'semua';
+    document.querySelectorAll('#wo-cat-filter .cat-chip').forEach(c=>{
+      c.classList.remove('active');
+      if(c.dataset.cat===currentWoCat)c.classList.add('active');
+    });
+  } else { banner.style.display='none'; }
+  renderWoList();
+}
+
+function filterWo(cat,el){
+  currentWoCat=cat;
+  document.querySelectorAll('#wo-cat-filter .cat-chip').forEach(c=>c.classList.remove('active'));
+  if(el)el.classList.add('active');
+  activeWoId=null;
+  document.getElementById('wo-detail').innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--gray-400);text-align:center;padding:3rem"><div style="font-size:3rem;margin-bottom:1rem">👈</div><div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gray-400)">Pilih workout dari daftar kiri</div><div style="font-size:.85rem;margin-top:.4rem">Klik salah satu untuk lihat detail & panduan lengkap</div></div>`;
+  renderWoList();
+}
+
+function renderWoList(){
+  const data=currentWoCat==='semua'?workoutDB:workoutDB.filter(w=>w.cat===currentWoCat||w.type.toLowerCase()===currentWoCat);
+  const list=document.getElementById('wo-list');
+  list.innerHTML=data.map(w=>`
+    <div class="wo-item${activeWoId===w.id?' active':''}" onclick="showWoDetail(${w.id})">
+      <div class="wo-item-emoji">${w.emoji}</div>
+      <div class="wo-item-info">
+        <div class="wo-item-name">${w.title}</div>
+        <div class="wo-item-meta">${w.type} · ${w.dur}</div>
+      </div>
+      <div class="wo-item-kal">${w.kal.split(' ')[0]}</div>
+    </div>
+  `).join('');
+  if(!data.length)list.innerHTML='<div style="color:var(--gray-400);font-size:.85rem;text-align:center;padding:1.5rem">Tidak ada workout untuk kategori ini.</div>';
+}
+
+function showWoDetail(id){
+  activeWoId=id;
+  const w=workoutDB.find(x=>x.id===id);
+  if(!w)return;
+  document.querySelectorAll('.wo-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.wo-item').forEach(el=>{if(el.onclick.toString().includes('('+id+')')){el.classList.add('active')}});
+  const stepsHtml=w.steps.map((s,i)=>`<div style="display:flex;gap:.75rem;margin-bottom:.75rem;align-items:flex-start"><div style="width:24px;height:24px;border-radius:50%;background:var(--orange);color:white;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;margin-top:1px">${i+1}</div><div style="font-size:.88rem;line-height:1.65;color:var(--gray-600)">${s}</div></div>`).join('');
+  document.getElementById('wo-detail').innerHTML=`
+    <div class="fade-up">
+      <div class="wo-detail-header">
+        <div class="wo-detail-emoji">${w.emoji}</div>
+        <div>
+          <div class="wo-detail-title">${w.title}</div>
+          <div class="wo-detail-type">${w.type} · Level: ${w.level}</div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <span style="font-size:.75rem;background:var(--teal-light);color:var(--teal);padding:3px 10px;border-radius:999px;font-weight:600">🎯 ${w.otot}</span>
+            <span style="font-size:.75rem;background:var(--orange-light);color:var(--orange);padding:3px 10px;border-radius:999px;font-weight:600">🔥 ${w.kal}</span>
+          </div>
+        </div>
+      </div>
+      <div class="wo-stat-row">
+        ${w.tags.map(t=>`<div class="wo-stat"><div class="wo-stat-val">${t.split(' ').slice(0,2).join(' ')}</div><div class="wo-stat-label">${t.split(' ').slice(2).join(' ')||'Target'}</div></div>`).join('')}
+        <div class="wo-stat"><div class="wo-stat-val">${w.dur}</div><div class="wo-stat-label">Durasi</div></div>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <div class="wo-desc-title">Tentang Latihan Ini</div>
+        <div class="wo-desc-text">${w.desc}</div>
+      </div>
+      <div>
+        <div class="wo-desc-title">Cara Melakukan</div>
+        ${stepsHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════ MEAL DB ══════════════════════ */
+const mealDB=[
+  {title:'Oatmeal Buah Segar',cat:'sarapan',type:'Sarapan',emoji:'🥣',bgColor:'#FFF8E1',desc:'Oat rolled dengan potongan pisang, stroberi, dan madu. Sumber serat tinggi untuk energi tahan lama sepanjang pagi.',nutrition:{cal:'350 kal',protein:'12g Protein',carb:'58g Karbo',fat:'8g Lemak'}},
+  {title:'Telur Rebus + Roti Gandum',cat:'sarapan',type:'Sarapan',emoji:'🥚',bgColor:'#E8F5E9',desc:'2 butir telur rebus dengan 2 lembar roti gandum dan alpukat. Kombinasi protein dan lemak sehat yang sempurna.',nutrition:{cal:'380 kal',protein:'22g Protein',carb:'35g Karbo',fat:'16g Lemak'}},
+  {title:'Smoothie Bowl Hijau',cat:'sarapan',type:'Sarapan',emoji:'🥗',bgColor:'#E8F5E9',desc:'Blend bayam, pisang, mangga, dan susu almond. Topping granola dan biji chia. Nutrisi padat dalam sajian cantik.',nutrition:{cal:'320 kal',protein:'10g Protein',carb:'52g Karbo',fat:'9g Lemak'}},
+  {title:'Greek Yogurt Parfait',cat:'sarapan',type:'Sarapan',emoji:'🍶',bgColor:'#F3E5F5',desc:'Greek yogurt tinggi protein dengan granola, buah beri segar, dan sedikit madu. Mudah dan sangat bergizi.',nutrition:{cal:'290 kal',protein:'20g Protein',carb:'35g Karbo',fat:'6g Lemak'}},
+  {title:'Overnight Oats',cat:'sarapan',type:'Sarapan',emoji:'🫙',bgColor:'#FFF3E0',desc:'Oat rendam semalam dengan susu, chia seed, dan buah. Siap langsung dimakan di pagi hari tanpa perlu masak.',nutrition:{cal:'340 kal',protein:'14g Protein',carb:'50g Karbo',fat:'10g Lemak'}},
+  {title:'Nasi Merah Ayam Panggang',cat:'makan-siang',type:'Makan Siang',emoji:'🍗',bgColor:'#FFF8E1',desc:'Nasi merah 150g dengan dada ayam panggang tanpa kulit, tumis brokoli, dan saus lemon. Seimbang dan mengenyangkan.',nutrition:{cal:'480 kal',protein:'38g Protein',carb:'52g Karbo',fat:'10g Lemak'}},
+  {title:'Salad Tuna Quinoa',cat:'makan-siang',type:'Makan Siang',emoji:'🥗',bgColor:'#E1F5FE',desc:'Quinoa, tuna kalengan, mentimun, tomat cherry, dan dressing minyak zaitun. Tinggi protein dan omega-3.',nutrition:{cal:'420 kal',protein:'35g Protein',carb:'40g Karbo',fat:'12g Lemak'}},
+  {title:'Gado-Gado Sehat',cat:'makan-siang',type:'Makan Siang',emoji:'🥜',bgColor:'#F1F8E9',desc:'Sayuran rebus (kangkung, kacang panjang, tauge) dengan tempe dan telur rebus. Saus kacang rendah lemak.',nutrition:{cal:'390 kal',protein:'22g Protein',carb:'42g Karbo',fat:'15g Lemak'}},
+  {title:'Soto Ayam Bening',cat:'makan-siang',type:'Makan Siang',emoji:'🍜',bgColor:'#FFF8E1',desc:'Soto ayam kuah bening tanpa santan, sarat sayuran dan tauge. Rendah kalori namun sangat mengenyangkan.',nutrition:{cal:'310 kal',protein:'28g Protein',carb:'28g Karbo',fat:'8g Lemak'}},
+  {title:'Wrap Whole Wheat',cat:'makan-siang',type:'Makan Siang',emoji:'🌯',bgColor:'#FCE4EC',desc:'Tortilla gandum berisi ayam goreng tanpa minyak, selada, tomat, dan saus yogurt. Praktis dan bergizi tinggi.',nutrition:{cal:'410 kal',protein:'30g Protein',carb:'45g Karbo',fat:'10g Lemak'}},
+  {title:'Ikan Bakar Sayur Kukus',cat:'makan-malam',type:'Makan Malam',emoji:'🐟',bgColor:'#E1F5FE',desc:'Ikan kakap atau kembung bakar dengan rempah, disajikan dengan sayuran kukus dan nasi merah porsi kecil.',nutrition:{cal:'380 kal',protein:'35g Protein',carb:'30g Karbo',fat:'10g Lemak'}},
+  {title:'Sup Krim Jamur',cat:'makan-malam',type:'Makan Malam',emoji:'🍄',bgColor:'#F3E5F5',desc:'Sup jamur krim rendah kalori menggunakan susu skim. Hangat, menenangkan, dan rendah karbohidrat.',nutrition:{cal:'220 kal',protein:'12g Protein',carb:'18g Karbo',fat:'10g Lemak'}},
+  {title:'Tempe Tahu Bacem',cat:'makan-malam',type:'Makan Malam',emoji:'🧆',bgColor:'#FFF8E1',desc:'Tempe dan tahu bacem panggang, sajian protein nabati khas Indonesia yang kaya isoflavon dan nutrisi penting.',nutrition:{cal:'320 kal',protein:'24g Protein',carb:'25g Karbo',fat:'12g Lemak'}},
+  {title:'Chicken Stir Fry',cat:'makan-malam',type:'Makan Malam',emoji:'🥘',bgColor:'#E8F5E9',desc:'Tumis ayam dengan brokoli, wortel, paprika, dan saus tiram rendah sodium. Cepat masak dan kaya warna.',nutrition:{cal:'350 kal',protein:'32g Protein',carb:'22g Karbo',fat:'12g Lemak'}},
+  {title:'Edamame Rebus',cat:'snack',type:'Snack',emoji:'🫘',bgColor:'#F1F8E9',desc:'Kacang edamame rebus tanpa garam berlebih. Snack tinggi protein yang mengenyangkan dan mudah disiapkan.',nutrition:{cal:'120 kal',protein:'12g Protein',carb:'10g Karbo',fat:'5g Lemak'}},
+  {title:'Apel + Selai Almond',cat:'snack',type:'Snack',emoji:'🍎',bgColor:'#FCE4EC',desc:'1 buah apel dengan 2 sendok selai almond tanpa gula. Kombinasi serat dan lemak sehat yang sempurna.',nutrition:{cal:'200 kal',protein:'5g Protein',carb:'28g Karbo',fat:'9g Lemak'}},
+  {title:'Protein Bar Homemade',cat:'snack',type:'Snack',emoji:'🍫',bgColor:'#EDE7F6',desc:'Bar oat, madu, dark chocolate, dan protein. Snack pre atau post-workout yang praktis dan lezat.',nutrition:{cal:'180 kal',protein:'15g Protein',carb:'20g Karbo',fat:'5g Lemak'}},
+  {title:'Telur Rebus + Teh Hijau',cat:'snack',type:'Snack',emoji:'🥚',bgColor:'#E8F5E9',desc:'2 telur rebus dengan segelas teh hijau tanpa gula. Snack sederhana kaya protein dan antioksidan.',nutrition:{cal:'160 kal',protein:'14g Protein',carb:'2g Karbo',fat:'11g Lemak'}},
+  {title:'Salad Caesar Rendah Lemak',cat:'diet',type:'Rendah Kalori',emoji:'🥬',bgColor:'#E8F5E9',desc:'Selada romaine, ayam panggang, crouton gandum sedikit, dressing caesar lite. Segar, renyah, rendah kalori.',nutrition:{cal:'250 kal',protein:'25g Protein',carb:'15g Karbo',fat:'8g Lemak'}},
+  {title:'Congee Sayur Ayam',cat:'diet',type:'Rendah Kalori',emoji:'🍚',bgColor:'#FFF8E1',desc:'Bubur ayam kuah bening dengan jahe, sayuran, dan suwiran ayam tanpa kulit. Sangat mudah dicerna.',nutrition:{cal:'270 kal',protein:'20g Protein',carb:'32g Karbo',fat:'6g Lemak'}},
+  {title:'Zucchini Noodles',cat:'diet',type:'Rendah Kalori',emoji:'🍝',bgColor:'#FCE4EC',desc:'Mie dari zucchini (zoodles) dengan saus bolognese daging sapi tanpa lemak. Rendah karbo, tinggi protein.',nutrition:{cal:'280 kal',protein:'28g Protein',carb:'15g Karbo',fat:'12g Lemak'}},
+  {title:'Steak + Nasi Putih',cat:'bulking',type:'Tinggi Protein',emoji:'🥩',bgColor:'#FFF3E0',desc:'Steak sirloin 200g dengan nasi putih dan kentang rebus. Paket kalori dan protein lengkap untuk bulking.',nutrition:{cal:'750 kal',protein:'55g Protein',carb:'72g Karbo',fat:'22g Lemak'}},
+  {title:'Mass Gainer Shake',cat:'bulking',type:'Tinggi Protein',emoji:'🥛',bgColor:'#E8EAF6',desc:'Susu full cream, oat, pisang, whey protein, dan selai kacang. Minuman mass gainer alami, murah, dan efektif.',nutrition:{cal:'680 kal',protein:'40g Protein',carb:'85g Karbo',fat:'18g Lemak'}},
+  {title:'Pasta Tuna Cream',cat:'bulking',type:'Tinggi Protein',emoji:'🍝',bgColor:'#E1F5FE',desc:'Pasta penne dengan tuna, saus cream berbasis susu skim, bawang putih, dan keju parmesan. Lezat dan mengenyangkan.',nutrition:{cal:'620 kal',protein:'42g Protein',carb:'78g Karbo',fat:'16g Lemak'}},
+];
+
+function initMeal(){
+  const banner=document.getElementById('meal-banner');
+  if(userData.bmi){
+    banner.style.display='flex';
+    const goal={turun:'menurunkan',naik:'menaikkan',jaga:'menjaga',sehat:'menjaga'}[userData.goal]||'menjaga';
+    document.getElementById('meal-banner-title').textContent='Target kalori harian: '+userData.dailyCalories.toLocaleString()+' kkal untuk '+goal+' berat badan.';
+  } else { banner.style.display='none'; }
+  renderMealCards('semua');
+}
+
+function filterMeal(cat,el){
+  document.querySelectorAll('#meal-filter .cat-chip').forEach(c=>c.classList.remove('active'));
+  if(el)el.classList.add('active');
+  renderMealCards(cat);
+}
+
+function renderMealCards(cat){
+  const data=cat==='semua'?mealDB:mealDB.filter(m=>m.cat===cat);
+  document.getElementById('meal-grid').innerHTML=data.map(m=>`
+    <div class="meal-card">
+      <div class="meal-img" style="background-color:${m.bgColor}">
+        <div class="meal-img-emoji">${m.emoji}</div>
+      </div>
+      <div class="meal-body">
+        <div class="meal-type">${m.type}</div>
+        <div class="meal-title">${m.title}</div>
+        <div class="meal-desc">${m.desc}</div>
+        <div class="meal-nutrition">
+          <span class="mn-item mn-cal">${m.nutrition.cal}</span>
+          <span class="mn-item mn-pro">${m.nutrition.protein}</span>
+          <span class="mn-item mn-carb">${m.nutrition.carb}</span>
+          <span class="mn-item mn-fat">${m.nutrition.fat}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  if(!data.length)document.getElementById('meal-grid').innerHTML='<div style="color:var(--gray-400);text-align:center;padding:3rem;width:100%">Tidak ada menu untuk kategori ini.</div>';
+}
+
+// ══════════════════════════════════════════════════════
+// BUBBLE SORT — urutkan mealDB berdasarkan kalori
+// ══════════════════════════════════════════════════════
+function bubbleSortMenu(order) {
+  // Reset search input
+  document.getElementById('meal-search-input').value = '';
+
+  // Ambil kategori aktif saat ini
+  const activeCat = document.querySelector('#meal-filter .cat-chip.active')?.dataset.cat || 'semua';
+  let data = activeCat === 'semua' ? [...mealDB] : mealDB.filter(m => m.cat === activeCat);
+
+  // Bubble Sort berdasarkan kalori (parsing angka dari string "350 kal")
+  const getKal = m => parseInt(m.nutrition.cal);
+  let n = data.length;
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - i - 1; j++) {
+      const a = getKal(data[j]);
+      const b = getKal(data[j + 1]);
+      if ((order === 'asc' && a > b) || (order === 'desc' && a < b)) {
+        [data[j], data[j + 1]] = [data[j + 1], data[j]];
+      }
+    }
+  }
+
+  const label = order === 'asc' ? '⬆ diurutkan: kalori terendah ke tertinggi' : '⬇ diurutkan: kalori tertinggi ke terendah';
+  document.getElementById('meal-search-info').innerHTML = `<span style="color:var(--orange);font-weight:600">${label}</span> — ${data.length} menu ditampilkan`;
+  renderMealCardsFromData(data);
+}
+
+// ══════════════════════════════════════════════════════
+// LINEAR SEARCH — cari menu berdasarkan nama/deskripsi
+// ══════════════════════════════════════════════════════
+function linearSearchMenu(keyword) {
+  const q = keyword.trim().toLowerCase();
+
+  if (!q) {
+    document.getElementById('meal-search-info').textContent = '';
+    renderMealCards('semua');
+    return;
+  }
+
+  // Linear search: iterasi satu per satu dari index 0 sampai akhir
+  const results = [];
+  for (let i = 0; i < mealDB.length; i++) {
+    const namaCocok  = mealDB[i].title.toLowerCase().includes(q);
+    const descCocok  = mealDB[i].desc.toLowerCase().includes(q);
+    const typeCocok  = mealDB[i].type.toLowerCase().includes(q);
+    if (namaCocok || descCocok || typeCocok) {
+      results.push(mealDB[i]);
+    }
+  }
+
+  if (results.length > 0) {
+    document.getElementById('meal-search-info').innerHTML =
+      `🔍 Ditemukan <span style="color:var(--orange);font-weight:600">${results.length} menu</span> untuk kata kunci "<strong>${keyword}</strong>"`;
+  } else {
+    document.getElementById('meal-search-info').innerHTML =
+      `🔍 <span style="color:#E74C3C">Tidak ada menu</span> yang cocok dengan "<strong>${keyword}</strong>"`;
+  }
+
+  renderMealCardsFromData(results);
+}
+
+// Render dari array custom (hasil sort/search)
+function renderMealCardsFromData(data) {
+  document.getElementById('meal-grid').innerHTML = data.map(m => `
+    <div class="meal-card">
+      <div class="meal-img" style="background-color:${m.bgColor}">
+        <div class="meal-img-emoji">${m.emoji}</div>
+      </div>
+      <div class="meal-body">
+        <div class="meal-type">${m.type}</div>
+        <div class="meal-title">${m.title}</div>
+        <div class="meal-desc">${m.desc}</div>
+        <div class="meal-nutrition">
+          <span class="mn-item mn-cal">${m.nutrition.cal}</span>
+          <span class="mn-item mn-pro">${m.nutrition.protein}</span>
+          <span class="mn-item mn-carb">${m.nutrition.carb}</span>
+          <span class="mn-item mn-fat">${m.nutrition.fat}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  if (!data.length) document.getElementById('meal-grid').innerHTML = '<div style="color:var(--gray-400);text-align:center;padding:3rem;width:100%">Tidak ada menu ditemukan.</div>';
+}
+
+function resetMeal() {
+  document.getElementById('meal-search-input').value = '';
+  document.getElementById('meal-search-info').textContent = '';
+  document.querySelectorAll('#meal-filter .cat-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#meal-filter .cat-chip[data-cat="semua"]').classList.add('active');
+  renderMealCards('semua');
+}
+
+// Init
+renderMealCards('semua');
+</script>
+</body>
+</html>
